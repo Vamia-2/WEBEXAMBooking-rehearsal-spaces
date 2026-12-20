@@ -1,12 +1,17 @@
+
+.env
+.env.*
+
 __pycache__/
 *.py[cod]
 
 venv/
 .venv/
+.venv-1/
+
 
 db.sqlite3
 
-.env
 
 .vscode/
 .idea/

@@ -1,8 +1,12 @@
+import os
 from pathlib import Path
 from datetime import timedelta
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'q%*r)+s82%l(wxz#vc-@i_9ndyxh9a)zl&p_+nw2%v8p8xui5y'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("DJANGO_SECRET_KEY не налаштований!")
 DEBUG = True
 
 ALLOWED_HOSTS = [
@@ -23,6 +27,7 @@ INSTALLED_APPS = [
     'corsheaders',
 
     'accounts.apps.AccountsConfig',
+    'booking.apps.BookingConfig',
 ]
 
 MIDDLEWARE = [
@@ -106,3 +111,6 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
 ]
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
